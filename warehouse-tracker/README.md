@@ -3,6 +3,10 @@
 
 A full-stack web application for managing warehouse inventory, monitoring low-stock items and tracking daily picking activity.
 
+## Application Preview
+
+![WarehouseTracker Dashboard](../dashboard.png)
+
 ## Project Motivation
 
 My experience working in a pharmacy fulfilment warehouse inspired me to create a practical application that simplifies inventory management, stock monitoring and daily picking activity.
