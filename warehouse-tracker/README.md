@@ -1,84 +1,107 @@
+
 # Warehouse Pick & Stock Tracker
 
-A full-stack web app for tracking warehouse inventory, low-stock alerts, and
-daily pick activity. Built with **React (Vite)** on the front end and a
-**Node / Express** REST API on the back end.
+A full-stack web application for managing warehouse inventory, monitoring low-stock items and tracking daily picking activity.
 
-## Why I built this
+## Project Motivation
 
-I spent a year working in a pharmacy fulfilment warehouse. Stock levels and
-pick targets were tracked in ways that were easy to lose track of, so I built
-the kind of simple, focused tool I wished we'd had: a clear dashboard of what's
-in stock, what's running low, and how many items have been picked.
+My experience working in a pharmacy fulfilment warehouse inspired me to create a practical application that simplifies inventory management, stock monitoring and daily picking activity.
 
-## What it does
+## Features
 
-- View all stock items with their current quantity and location
-- Add, edit and remove stock items (full CRUD)
-- Automatic **low-stock alerts** when a quantity drops below its reorder level
-- Record a "pick" against an item, which decrements stock and logs the activity
-- A dashboard summarising total items, low-stock count, and picks today
+- View stock items, quantities and warehouse locations
+- Add and remove stock items
+- Automatically identify low-stock items
+- Record picking activity and update stock quantities
+- Dashboard displaying total items, low-stock items and daily picks
+- REST API supporting inventory CRUD operations
 
-## Tech stack
+## Tech Stack
 
-| Layer    | Tech                          |
-|----------|-------------------------------|
-| Frontend | React, Vite, plain CSS        |
-| Backend  | Node.js, Express              |
-| Data     | In-memory store (see roadmap) |
-| Tooling  | Git, npm                      |
+| Layer | Technologies |
+|---|---|
+| Frontend | React, JavaScript, CSS, Vite |
+| Backend | Node.js, Express |
+| API | REST |
+| Data Storage | In-memory storage |
+| Tools | Git, GitHub, npm |
 
-## Running it locally
+## Getting Started
 
-You need Node.js (v18+).
+### Prerequisites
 
-**1. Start the backend** (terminal 1):
+- Node.js 18 or later
+- npm
+- Git
+
+### 1. Clone the repository
+
 ```bash
-cd server
+git clone https://github.com/samoura070/warehouse-tracker.git
+cd warehouse-tracker
+```
+
+### 2. Start the backend
+
+From the repository root:
+
+```bash
+cd warehouse-tracker/server
 npm install
 npm start
-# API runs on http://localhost:4000
 ```
 
-**2. Start the frontend** (terminal 2):
+The backend runs on http://localhost:4000.
+
+### 3. Start the frontend
+
+Open another terminal at the repository root:
+
 ```bash
-cd client
+cd warehouse-tracker/client
 npm install
 npm run dev
-# App runs on http://localhost:5173
 ```
 
-## Project structure
+Open http://localhost:5173 in your browser.
 
-```
+## Project Structure
+
+```text
 warehouse-tracker/
-├── server/           # Express REST API
-│   ├── index.js      # API routes + in-memory data
-│   └── package.json
-└── client/           # React + Vite frontend
-    ├── src/
-    │   ├── api.js          # all calls to the backend live here
-    │   ├── App.jsx         # main layout + state
-    │   ├── components/     # UI pieces
-    │   └── main.jsx
-    └── package.json
+├── README.md
+└── warehouse-tracker/
+    ├── client/
+    │   ├── src/
+    │   │   ├── components/
+    │   │   ├── App.jsx
+    │   │   ├── api.js
+    │   │   └── main.jsx
+    │   └── package.json
+    └── server/
+        ├── index.js
+        └── package.json
 ```
 
-## Roadmap — things I'm adding
+## API Endpoints
 
-These are the next features I'm working on (good ones to build yourself to
-deepen the project and make it fully your own):
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/items | Retrieve inventory |
+| POST | /api/items | Add a stock item |
+| PUT | /api/items/:id | Update an item |
+| DELETE | /api/items/:id | Remove an item |
+| POST | /api/items/:id/pick | Record a pick |
+| GET | /api/stats | Retrieve dashboard statistics |
 
-- [ ] Swap the in-memory store for a real database (SQLite is a simple start)
-- [ ] Search and filter the stock list
-- [ ] Sort by quantity / location / low-stock-first
-- [ ] A proper pick history page with timestamps
-- [ ] Form validation and error handling on the UI
-- [ ] Basic tests for the API endpoints
-- [ ] Deploy it (e.g. frontend on Netlify/Vercel, API on Render)
+## Future Improvements
 
-## What I'd improve
+- [ ] Database integration for persistent storage
+- [ ] Edit stock items through the frontend
+- [ ] Search, sorting and filtering
+- [ ] Picking history with timestamps
+- [ ] Improved form validation and error handling
+- [ ] User authentication
+- [ ] Automated testing
+- [ ] Live deployment
 
-(Write your own honest reflections here as you go — interviewers love this
-section. e.g. "the in-memory store resets on restart, so the next step is
-persistence", "I'd add auth if multiple staff used it", etc.)
